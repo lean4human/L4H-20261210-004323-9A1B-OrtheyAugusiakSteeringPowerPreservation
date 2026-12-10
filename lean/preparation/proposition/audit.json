@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Primality excludes d=0 and d=1 and includes d=2, with just n=1 in that case. The paper explicitly mentions the ternary case and the target retains it.",
+      "clause": "prime-projective-domain",
+      "conclusion": "The quantified claim asks whether the identity holds uniformly for all these inputs. A single admissible input with unequal operators answers the question in the negative.",
+      "definitions": "The phase type Fin d → Fin d → ℝ fixes both indices and reality. Bob has one complex endomorphism of ℂ^d per measurement label in Fin d.",
+      "dependencies": "The quantified domain uses Mathlib natural primality, finite indices, reals and complex matrices together with the two predicates defined in the frozen file.",
+      "hypotheses": "Nat.Prime supplies the outcome and setting count. Separate implications require admissible phases and a unitary d-torsion family before asserting the identity.",
+      "nonvacuity": "The fixed upstream witness supplies a concrete prime dimension five, an admissible phase array and a projective family, so both domain predicates have instances.",
+      "quantifiers": "The Lean proposition binds every prime natural dimension, then every phase array and every projective family of that dimension, and finally every Fin d index and power in the stated range.",
+      "scope_and_credit": "Conjecture 1 is due to Alexandre C. Orthey Jr. and Remigiusz Augusiak. The frozen claim specifies H_B=ℂ^d within the arbitrary Bob space of the paper, and the registered TrureTuring witness lies in this case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product n(n−1) is even, so natural division by two yields the integer exponent of Eq. (11). At n=1 that term is zero and the phase sum has one summand.",
+      "clause": "phase-root-and-coefficients",
+      "conclusion": "Replacing m in the Lean range 0,…,n−1 by m+1 recovers the paper sum from 1 through n and the row index (l+m) modulo d.",
+      "definitions": "The factors are 1/d, ω to the power kn(n−1)/2, and the sum of the negative imaginary phase exponential times ω to the power knl. The two uses of the root share the positive sign in ω=exp(2πi/d).",
+      "dependencies": "The paper defines the root in §II A and modular addition and the coefficient in §III A. Lean uses Complex.exp, an explicit modulus, a real phase sum and finite natural powers.",
+      "hypotheses": "The phase entries are arbitrary real values subject to the separate zero sums and row orthonormality. Prime d makes the denominator nonzero in the claim.",
+      "nonvacuity": "At d=5 the fixed upstream phases give a genuine evaluation of the displayed formula at all the powers used by its admissibility proof.",
+      "quantifiers": "The coefficient is evaluated for every measurement label y and transform index k in Fin d, and for every natural n between one and d−1 wherever the target invokes it.",
+      "scope_and_credit": "Eq. (11) gives γ itself. Its conjugate appears in the paper’s reference-measurement Eq. (10), while the substitution of Eq. (20) uses γ directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum includes j=0 and j=d−1. Real equality keeps the phase-sum constraint at the level stated, with exact zero for every setting.",
+      "clause": "zero-phase-sums",
+      "conclusion": "Every column sum equals zero as a real number. This is a condition on admissible coefficients used before entering the main operator equality.",
+      "definitions": "In the Lean array φ j y the first argument is the phase label and the second is the measurement choice. The sum and zero are in the reals.",
+      "dependencies": "The finite sum over Fin d and the real zero in Admissible implement the original per-setting phase-sum constraint.",
+      "hypotheses": "The first conjunct of Admissible is literally the vanishing real sum specified by Eq. (12), with the same dimension and the same set of settings.",
+      "nonvacuity": "The registered phases_admissible result uses phases_zero on an explicit array in dimension five, so the exact zero condition is realized.",
+      "quantifiers": "The zero-sum equality is required for every measurement setting y and sums each of the d entries indexed by j. The binder order fixes a separate sum in each column of the phase array.",
+      "scope_and_credit": "Eq. (12) is the authors’ constraint on their phase parameters. The separate Lean conjunction preserves that hypothesis alongside Eq. (17).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cases y=y′ and y≠y′ give one and zero respectively, with the identical condition at the endpoint powers n=1 and n=d−1.",
+      "clause": "row-orthonormality",
+      "conclusion": "Coincident rows have squared norm one and distinct rows have inner product zero. The equality binds measurement rows and sums the transform index.",
+      "definitions": "The complex star conjugates the coefficient of row y′. The coefficient of row y is multiplied directly, and the if expression is the Kronecker delta in ℂ.",
+      "dependencies": "The frozen definition needs the complex star, the coefficient definition and a finite sum. The column identity Eq. (18) follows because the coefficient matrix is square.",
+      "hypotheses": "The second conjunct of Admissible applies Eq. (17) to the coefficients supplied by Eq. (11) at all the displayed powers.",
+      "nonvacuity": "The upstream five-dimensional phases satisfy the orthonormality condition simultaneously at powers 1, 2, 3 and 4 for every ordered pair of settings.",
+      "quantifiers": "For each n with 1≤n≤d−1, the equation runs over every pair y,y′ of settings and sums over all k from zero to d−1.",
+      "scope_and_credit": "The authors’ Eq. (17) determines row orthonormality. The Lean assumptions use this defining row condition to encode the hypothesis of the registered conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity B_y^d=I_d permits every order dividing d. The source indexes the d projections by the roots, allowing a zero projection for a root absent from the spectrum.",
+      "clause": "projective-fourier-components",
+      "conclusion": "In the projective setting, orthogonality of the spectral projections gives B_(n|y)=B_y^n, as stated in the prose immediately preceding Eq. (27).",
+      "definitions": "A projective measurement has orthogonal projections summing to the identity. On ℂ^d its first Fourier observable is unitary with dth power one, and its spectral projections recover the measurement.",
+      "dependencies": "The Fourier description relies on projective measurements in the paper and on Mathlib’s matrix unitary group, multiplication, identity and natural powers in the target.",
+      "hypotheses": "The group membership enforces unitarity and the matrix equality B_y^d=I_d enforces spectrum among the dth roots of unity. These are the source’s projective assumptions.",
+      "nonvacuity": "The archived witness_projective verifies both required properties for all five matrices in the registered family.",
+      "quantifiers": "For every setting y in Fin d, the family contains a complex matrix indexed on both sides by Fin d, and each of its relevant Fourier components is its nth power.",
+      "scope_and_credit": "The source gives the encoding on Bob’s Hilbert space and permits arbitrary Bob dimension. The frozen manuscript specializes to the matrix case on ℂ^d.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the sum uses γ at 1 and the first power of B_y. Every y including zero and d−1 occurs once at all admissible powers.",
+      "clause": "steering-substitution",
+      "conclusion": "The transformed matrix is the sum over y with coefficient γ, and evaluating the identical definition at n=1 supplies the operator used as the base of the right-hand power.",
+      "definitions": "The Lean scalar action attaches γ indexed by y,k at power n to B_y^n. The frozen manuscript names the first transformed observable with a tilde and no power label.",
+      "dependencies": "This clause combines the coefficient of Eq. (11), the substitution of Eq. (20) and the projective Fourier power rule near Eq. (27). Lean uses matrix scalar multiplication and finite sums.",
+      "hypotheses": "Eq. (20) applies to Bob’s Fourier components. Projectivity makes the component at n a matrix power, giving exactly the sum implemented in transformed.",
+      "nonvacuity": "The registered witness instantiates the same scalar matrix sum at k=0 for n=1 and n=2, with both expressions defined on one five-dimensional Bob space.",
+      "quantifiers": "At each k∈Fin d and each stated power n, the transform sums the contributions from every y∈Fin d, and the first transform is obtained by setting n=1.",
+      "scope_and_credit": "The substitution is the authors’ rule for Bob’s actual measurement operators. The reference-observable construction in Eq. (10) uses a separate conjugated coefficient sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the equality is reflexive by the first-power identity, and the conjecture ranges over all remaining powers up to d−1. The domain includes the authors’ separate remark for d=3.",
+      "clause": "power-identity",
+      "conclusion": "The target registers the conjectured equality as a positive universal proposition. The archived result derives its negation from an admissible instance at d=5, k=0 and n=2.",
+      "definitions": "The left side is the operator transformed at n, and the right side is the ordinary natural matrix power of the operator transformed at 1.",
+      "dependencies": "The identity depends on the transform definition and ordinary operator powers. Eq. (E12) applies this conjectured identity in deriving the additional conditional bounds.",
+      "hypotheses": "The formal equality follows the unconditional operator reading of the conjecture in the projective setting. The pure shared state and the near-maximal violation condition occur in the surrounding robustness argument.",
+      "nonvacuity": "The fixed result supplies the phases and projective family and contradicts an entry of the equality at one allowed index and power.",
+      "quantifiers": "For each allowed d, phase array and projective family, the claim binds every k and each power n from one through d−1 in the order shown by the manuscript.",
+      "scope_and_credit": "The authors pose the identity in Conjecture 1. TrureTuring supplies the five-dimensional refutation. The near-maximal-violation bounds (E3)–(E4) have their own extra hypotheses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e1c3d8b54ed4791a64c69d59e4e583b28870f7327c2dd7bc413a5b0723008d45",
+  "repository": "lean4human/L4H-20261210-004323-9A1B-OrtheyAugusiakSteeringPowerPreservation",
+  "reviewer_operation": "site-review-gOwEe7d-SVlhmyfnFEa6T-n0ItfimEjNpaePqzeNMmk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript enumerates the complete phase and projectivity hypotheses, dimension and index ranges, coefficient and substitution definitions, and the positive equality of the two operators. Appendix E supplies the same identity in the projective setting and treats it as an input at Eq. (E12). The registered target expressly chooses the dimension-d Bob space, which contains the archived witness. The neighboring robustness bounds and the observation about d=3 have separate source coordinates.",
+  "source_digest": "c65d5486d8a0fc658bf86caa2188e52a39a649d869b14fc3e8735feaae0f71ef",
+  "target_id": "proposition"
+}
