@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-004323-9A1B-OrtheyAugusiakSteeringPowerPreservation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every prime $d$, every admissible phase array $\\phi$ and every family of $d$ projective $d$-outcome measurements on $\\mathbb C^d$ with Fourier observables $B_y$, does the steering substitution satisfy\n$$\n\\widetilde B_k^{(n)}=(\\widetilde B_k^{(1)})^n\n$$\nfor every $k=0,\\ldots,d-1$ and every $n=1,\\ldots,d-1$?",
+          "title": "Orthey–Augusiak Conjecture 1 on power preservation for d-dimensional steering substitutions",
+          "value": "The identity would allow all the transformed Fourier components to be treated as powers of one operator. Appendix E uses this step when extending its qutrit robustness argument to prime dimensions $d>3$."
+        },
+        "zh": {
+          "statement": "设 $d$ 为任意素数，$\\phi$ 为任意满足下列条件的相位数组，$B_y$ 为 $\\mathbb C^d$ 上任意一组 $d$ 个 $d$ 结果投影测量的傅里叶可观测量。对每个 $k=0,\\ldots,d-1$ 和每个 $n=1,\\ldots,d-1$，量子导引代换是否总满足\n$$\n\\widetilde B_k^{(n)}=(\\widetilde B_k^{(1)})^n\n$$\n？",
+          "title": "Orthey–Augusiak 猜想 1 关于 d 维量子导引代换的幂保持性",
+          "value": "若恒等式成立，代换后的各阶傅里叶分量都可写成同一个算子的幂。附录 E 在把三能级系统的稳健性论证推广到素数维度 $d>3$ 时用到了这一步。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexandre C. Orthey Jr.",
+          "Remigiusz Augusiak"
+        ],
+        "locator": "arXiv:2410.20477v2, Appendix E “Robust self-testing”, printed and PDF p. 20, Conjecture 1 immediately after Eq. (E1).",
+        "path": "README.md",
+        "prior_credit": "Orthey and Augusiak pose the universal operator identity in Appendix E and assume it in Eq. (E12) in the robustness argument. This target records the case where Bob acts on a space of dimension d. TrureTuring refutes it with a five-dimensional projective family in D5.S3.Quantum.Measurements.SteeringPowerPreservationRefutation.result at b253d330cf4d798996da941c53ba792e34f46e40. The same instance refutes the unconditional identity over arbitrary Bob spaces.",
+        "revision": "f387cf1199ded9f24245a6e1216a4ee602dacf9e",
+        "sha256": "c65d5486d8a0fc658bf86caa2188e52a39a649d869b14fc3e8735feaae0f71ef"
+      },
+      "state": "preparing",
+      "target_digest": "5645fbc10aab42b94047331c33644de4391ab56234adfddbc27cd9861676a50e"
+    }
+  }
 }
