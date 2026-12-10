@@ -24,6 +24,30 @@
           "value": "若恒等式成立，代换后的各阶傅里叶分量都可写成同一个算子的幂。附录 E 在把三能级系统的稳健性论证推广到素数维度 $d>3$ 时用到了这一步。"
         }
       },
+      "review": {
+        "boundary_cases": "Prime d includes two and three. At d=2 the only tested power is one, and at d=3 the source states a separate observation in Eq. (E1). The endpoint n=d−1 remains among the tested powers.",
+        "correspondence": {
+          "conclusion": "For every setup in the target and every quantified k and n, the separately transformed nth component equals the nth power of the first component.",
+          "correspondence": "The frozen English manuscript and the archived Chinese translation specify the same formula and hypotheses. The Lean target expresses the phase sum and row condition as separate conjuncts and uses the same transform definition on the two sides.",
+          "definitions": "The root comes from §II A. Eqs. (11)–(12) define the coefficients and phase sums, Eq. (17) gives row orthonormality, and Eq. (20) uses the projective Fourier powers of §III D near Eq. (27).",
+          "hypotheses": "A prime d, real phases with zero per-setting sums, orthonormal γ rows at each relevant n and projective measurements encoded by unitarity and dth powers equal to the identity are required.",
+          "reviewer": "site-review-gOwEe7d-SVlhmyfnFEa6T-n0ItfimEjNpaePqzeNMmk",
+          "scope": "The target concerns H_B=ℂ^d within the source’s arbitrary Bob Hilbert space and follows the dossier’s unconditional operator interpretation. Its refutation also supplies an instance against that broader universal identity. The conditional robustness inequalities have additional hypotheses.",
+          "source_statement": "Appendix E, Conjecture 1, p. 20, asks for the power identity after Eq. (E1), explicitly ranging over every prime d and all powers from 1 through d−1. Eq. (20) and Eq. (E5) supply the k range."
+        },
+        "dependencies": "The frozen target depends on Mathlib and its local definitions. The draft solution imports Target and the pinned TrureTuring module, where result has type ¬ claim. The topic repository CI checks the direct application.",
+        "domains": "All three labels j, y and k are finite indices from zero to d−1. Phases are real, the operators are d by d complex matrices, and n is a natural number between one and d−1 inclusive.",
+        "evidence": {
+          "audit_sha256": "cc40df1cc27c9165281fa8dc2dc4b1931862f1310abbba0b9fd0986e43f14afa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e1c3d8b54ed4791a64c69d59e4e583b28870f7327c2dd7bc413a5b0723008d45"
+        },
+        "nonvacuity": "The fixed TrureTuring file supplies admissible phases and a unitary fifth-root family at d=5. Its application of claim uses k=0 and n=2 with both range proofs.",
+        "preparer": "site-publication-f387cf1199ded9f24245a6e1216a4ee602dacf9e",
+        "reviewer": "site-review-gOwEe7d-SVlhmyfnFEa6T-n0ItfimEjNpaePqzeNMmk",
+        "source_sha256": "c65d5486d8a0fc658bf86caa2188e52a39a649d869b14fc3e8735feaae0f71ef",
+        "target_digest": "5645fbc10aab42b94047331c33644de4391ab56234adfddbc27cd9861676a50e"
+      },
       "source": {
         "authors": [
           "Alexandre C. Orthey Jr.",
@@ -35,7 +59,7 @@
         "revision": "f387cf1199ded9f24245a6e1216a4ee602dacf9e",
         "sha256": "c65d5486d8a0fc658bf86caa2188e52a39a649d869b14fc3e8735feaae0f71ef"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5645fbc10aab42b94047331c33644de4391ab56234adfddbc27cd9861676a50e"
     }
   }

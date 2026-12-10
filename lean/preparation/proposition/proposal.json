@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every prime $d$, every admissible phase array $\\phi$ and every family of $d$ projective $d$-outcome measurements on $\\mathbb C^d$ with Fourier observables $B_y$, does the steering substitution satisfy",
+      "id": "prime-projective-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d, Nat.Prime d → ∀ φ, OrtheyAugusiakSteering.Admissible d φ →\n    ∀ B, OrtheyAugusiakSteering.IsProjectiveFamily d B →\n      ∀ k n, 1 ≤ n → n ≤ d - 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\omega=\\exp(2\\pi\\mathrm i/d)$ and let $\\oplus$ denote addition modulo $d$. The entries $\\phi_{j,y}$ are real, with $j,y\\in\\{0,\\ldots,d-1\\}$. For $y,k\\in\\{0,\\ldots,d-1\\}$ and $1\\le n\\le d-1$, define\n\n$$\n\\gamma_{yk}^{(n)}\n=\\frac1d\\,\\omega^{kn(n-1)/2}\n\\sum_{l=0}^{d-1}\n  \\exp\\!\\left(-\\mathrm i\\sum_{m=1}^n\\phi_{l\\oplus m,y}\\right)\\omega^{knl}.\n$$",
+      "id": "phase-root-and-coefficients",
+      "lean_fragment": "noncomputable def OrtheyAugusiakSteering.phaseRoot (d : ℕ) : ℂ :=\n  Complex.exp (2 * Real.pi * Complex.I / d)\n\n/-- The coefficient in Eq. (11) of the paper. -/\nnoncomputable def OrtheyAugusiakSteering.coeff\n    (d : ℕ) (φ : Fin d → Fin d → ℝ) (n : ℕ) (y k : Fin d) : ℂ :=\n  (1 / (d : ℂ)) * OrtheyAugusiakSteering.phaseRoot d ^ (k.val * n * (n - 1) / 2) *\n    ∑ l : Fin d,\n      Complex.exp (-Complex.I * ((∑ m ∈ Finset.range n,\n        φ ⟨(l.val + m + 1) % d, Nat.mod_lt _ (Nat.zero_lt_of_lt l.isLt)⟩ y : ℝ) : ℂ)) *\n        OrtheyAugusiakSteering.phaseRoot d ^ (k.val * n * l.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Admissibility requires zero phase sums for each measurement setting and orthonormal coefficient rows at each power.\n\n$$\n\\sum_{j=0}^{d-1}\\phi_{j,y}=0,\\qquad\n\\sum_{k=0}^{d-1}\\overline{\\gamma_{y'k}^{(n)}}\\,\\gamma_{yk}^{(n)}\n=\\delta_{yy'}.\n$$\n\nThe first equality holds for every $y$. The second holds for every $n=1,\\ldots,d-1$ and all $y,y'$, with Kronecker delta $\\delta_{yy'}$.",
+      "id": "zero-phase-sums",
+      "lean_fragment": "def OrtheyAugusiakSteering.Admissible (d : ℕ) (φ : Fin d → Fin d → ℝ) : Prop :=\n  (∀ y, ∑ j, φ j y = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{j=0}^{d-1}\\phi_{j,y}=0,\\qquad\n\\sum_{k=0}^{d-1}\\overline{\\gamma_{y'k}^{(n)}}\\,\\gamma_{yk}^{(n)}\n=\\delta_{yy'}.\n$$\n\nThe first equality holds for every $y$. The second holds for every $n=1,\\ldots,d-1$ and all $y,y'$, with Kronecker delta $\\delta_{yy'}$.",
+      "id": "row-orthonormality",
+      "lean_fragment": "    ∀ n, 1 ≤ n → n ≤ d - 1 → ∀ y y',\n      ∑ k, star (OrtheyAugusiakSteering.coeff d φ n y' k) *\n        OrtheyAugusiakSteering.coeff d φ n y k =\n          if y = y' then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $B_y$ is a unitary $d\\times d$ complex matrix with $B_y^d=I_d$. The $n$th Fourier component of a projective measurement is $B_y^n$. Define the steering substitution by",
+      "id": "projective-fourier-components",
+      "lean_fragment": "def OrtheyAugusiakSteering.IsProjectiveFamily\n    (d : ℕ) (B : Fin d → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ y, B y ∈ Matrix.unitaryGroup (Fin d) ℂ ∧ B y ^ d = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\widetilde B_k^{(n)}=\\sum_{y=0}^{d-1}\\gamma_{yk}^{(n)}B_y^n,\\qquad\n\\widetilde B_k=\\widetilde B_k^{(1)}.\n$$",
+      "id": "steering-substitution",
+      "lean_fragment": "noncomputable def OrtheyAugusiakSteering.transformed\n    (d : ℕ) (φ : Fin d → Fin d → ℝ)\n    (B : Fin d → Matrix (Fin d) (Fin d) ℂ) (n : ℕ) (k : Fin d) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  ∑ y, OrtheyAugusiakSteering.coeff d φ n y k • B y ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every prime $d$, every admissible phase array $\\phi$ and every family of $d$ projective $d$-outcome measurements on $\\mathbb C^d$ with Fourier observables $B_y$, does the steering substitution satisfy\n$$\n\\widetilde B_k^{(n)}=(\\widetilde B_k^{(1)})^n\n$$\nfor every $k=0,\\ldots,d-1$ and every $n=1,\\ldots,d-1$?",
+      "id": "power-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d, Nat.Prime d → ∀ φ, OrtheyAugusiakSteering.Admissible d φ →\n    ∀ B, OrtheyAugusiakSteering.IsProjectiveFamily d B →\n      ∀ k n, 1 ≤ n → n ≤ d - 1 →\n        OrtheyAugusiakSteering.transformed d φ B n k =\n          (OrtheyAugusiakSteering.transformed d φ B 1 k) ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f387cf1199ded9f24245a6e1216a4ee602dacf9e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the universal substitution identity for arbitrary admissible phases and projective families on ℂ^d. The cited Lean result refutes this claim with d=5, k=0 and n=2.",
+      "credit": "Alexandre C. Orthey Jr. and Remigiusz Augusiak posed Appendix E, Conjecture 1, in the fixed arXiv:2410.20477v2 text of 18 May 2026. The five-dimensional formal refutation is due to TrureTuring at commit b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "Appendix E uses power preservation in Eq. (E12) to express each transformed Fourier component through the first one in its proposed extension of qutrit robustness to higher primes.",
+      "statement": "For every prime $d$, every admissible phase array $\\phi$ and every family of $d$ projective $d$-outcome measurements on $\\mathbb C^d$ with Fourier observables $B_y$, does the steering substitution satisfy\n$$\n\\widetilde B_k^{(n)}=(\\widetilde B_k^{(1)})^n\n$$\nfor every $k=0,\\ldots,d-1$ and every $n=1,\\ldots,d-1$?",
+      "title": "Orthey–Augusiak Conjecture 1 on power preservation for d-dimensional steering substitutions"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化了复希尔伯特空间 ℂ^d 上对任意合规相位和投影测量族的全称恒等式。引用的 Lean 声明在 d=5、k=0、n=2 给出否证。",
+      "credit": "Alexandre C. Orthey Jr. 和 Remigiusz Augusiak 在固定的 arXiv:2410.20477v2（2026 年 5 月 18 日）附录 E 提出猜想 1。五维形式化反例归于 TrureTuring 的固定提交 b253d330cf4d798996da941c53ba792e34f46e40。",
+      "motivation": "附录 E 在式 (E12) 用幂保持恒等式将各阶代换分量写成一阶代换的幂，以延伸三能级情形的稳健性论证。",
+      "statement": "设 $d$ 为任意素数，$\\phi$ 为任意满足下列条件的相位数组，$B_y$ 为 $\\mathbb C^d$ 上任意一组 $d$ 个 $d$ 结果投影测量的傅里叶可观测量。对每个 $k=0,\\ldots,d-1$ 和每个 $n=1,\\ldots,d-1$，量子导引代换是否总满足\n$$\n\\widetilde B_k^{(n)}=(\\widetilde B_k^{(1)})^n\n$$\n？",
+      "title": "Orthey–Augusiak 猜想 1 关于 d 维量子导引代换的幂保持性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-004323-9A1B-OrtheyAugusiakSteeringPowerPreservation",
+  "review_scope": {
+    "boundary_cases": "Prime d includes two and three. At d=2 the only tested power is one, and at d=3 the source states a separate observation in Eq. (E1). The endpoint n=d−1 remains among the tested powers.",
+    "correspondence": {
+      "conclusion": "For every setup in the target and every quantified k and n, the separately transformed nth component equals the nth power of the first component.",
+      "correspondence": "The frozen English manuscript and the archived Chinese translation specify the same formula and hypotheses. The Lean target expresses the phase sum and row condition as separate conjuncts and uses the same transform definition on the two sides.",
+      "definitions": "The root comes from §II A. Eqs. (11)–(12) define the coefficients and phase sums, Eq. (17) gives row orthonormality, and Eq. (20) uses the projective Fourier powers of §III D near Eq. (27).",
+      "hypotheses": "A prime d, real phases with zero per-setting sums, orthonormal γ rows at each relevant n and projective measurements encoded by unitarity and dth powers equal to the identity are required.",
+      "reviewer": "site-review-gOwEe7d-SVlhmyfnFEa6T-n0ItfimEjNpaePqzeNMmk",
+      "scope": "The target concerns H_B=ℂ^d within the source’s arbitrary Bob Hilbert space and follows the dossier’s unconditional operator interpretation. Its refutation also supplies an instance against that broader universal identity. The conditional robustness inequalities have additional hypotheses.",
+      "source_statement": "Appendix E, Conjecture 1, p. 20, asks for the power identity after Eq. (E1), explicitly ranging over every prime d and all powers from 1 through d−1. Eq. (20) and Eq. (E5) supply the k range."
+    },
+    "dependencies": "The frozen target depends on Mathlib and its local definitions. The draft solution imports Target and the pinned TrureTuring module, where result has type ¬ claim. The topic repository CI checks the direct application.",
+    "domains": "All three labels j, y and k are finite indices from zero to d−1. Phases are real, the operators are d by d complex matrices, and n is a natural number between one and d−1 inclusive.",
+    "nonvacuity": "The fixed TrureTuring file supplies admissible phases and a unitary fifth-root family at d=5. Its application of claim uses k=0 and n=2 with both range proofs.",
+    "preparer": "site-publication-f387cf1199ded9f24245a6e1216a4ee602dacf9e",
+    "reviewer": "site-review-gOwEe7d-SVlhmyfnFEa6T-n0ItfimEjNpaePqzeNMmk",
+    "source_sha256": "c65d5486d8a0fc658bf86caa2188e52a39a649d869b14fc3e8735feaae0f71ef",
+    "target_digest": "5645fbc10aab42b94047331c33644de4391ab56234adfddbc27cd9861676a50e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexandre C. Orthey Jr.",
+      "Remigiusz Augusiak"
+    ],
+    "locator": "arXiv:2410.20477v2, Appendix E “Robust self-testing”, printed and PDF p. 20, Conjecture 1 immediately after Eq. (E1).",
+    "path": "README.md",
+    "prior_credit": "Orthey and Augusiak pose the universal operator identity in Appendix E and assume it in Eq. (E12) in the robustness argument. This target records the case where Bob acts on a space of dimension d. TrureTuring refutes it with a five-dimensional projective family in D5.S3.Quantum.Measurements.SteeringPowerPreservationRefutation.result at b253d330cf4d798996da941c53ba792e34f46e40. The same instance refutes the unconditional identity over arbitrary Bob spaces.",
+    "revision": "f387cf1199ded9f24245a6e1216a4ee602dacf9e",
+    "sha256": "c65d5486d8a0fc658bf86caa2188e52a39a649d869b14fc3e8735feaae0f71ef"
+  },
+  "source_digest": "c65d5486d8a0fc658bf86caa2188e52a39a649d869b14fc3e8735feaae0f71ef",
+  "sources": {
+    "README.md": {
+      "sha256": "c65d5486d8a0fc658bf86caa2188e52a39a649d869b14fc3e8735feaae0f71ef"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The phase root used in the steering substitution. -/\nnoncomputable def OrtheyAugusiakSteering.phaseRoot (d : ℕ) : ℂ :=\n  Complex.exp (2 * Real.pi * Complex.I / d)\n\n/-- The coefficient in Eq. (11) of the paper. -/\nnoncomputable def OrtheyAugusiakSteering.coeff\n    (d : ℕ) (φ : Fin d → Fin d → ℝ) (n : ℕ) (y k : Fin d) : ℂ :=\n  (1 / (d : ℂ)) * OrtheyAugusiakSteering.phaseRoot d ^ (k.val * n * (n - 1) / 2) *\n    ∑ l : Fin d,\n      Complex.exp (-Complex.I * ((∑ m ∈ Finset.range n,\n        φ ⟨(l.val + m + 1) % d, Nat.mod_lt _ (Nat.zero_lt_of_lt l.isLt)⟩ y : ℝ) : ℂ)) *\n        OrtheyAugusiakSteering.phaseRoot d ^ (k.val * n * l.val)\n\n/-- Zero phase sums and orthonormal coefficient rows as in Eqs. (12) and (17). -/\ndef OrtheyAugusiakSteering.Admissible (d : ℕ) (φ : Fin d → Fin d → ℝ) : Prop :=\n  (∀ y, ∑ j, φ j y = 0) ∧\n    ∀ n, 1 ≤ n → n ≤ d - 1 → ∀ y y',\n      ∑ k, star (OrtheyAugusiakSteering.coeff d φ n y' k) *\n        OrtheyAugusiakSteering.coeff d φ n y k =\n          if y = y' then 1 else 0\n\n/-- Projective measurements encoded by their unitary Fourier observables. -/\ndef OrtheyAugusiakSteering.IsProjectiveFamily\n    (d : ℕ) (B : Fin d → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  ∀ y, B y ∈ Matrix.unitaryGroup (Fin d) ℂ ∧ B y ^ d = 1\n\n/-- Eq. (20) with the projective Fourier components from Eq. (27). -/\nnoncomputable def OrtheyAugusiakSteering.transformed\n    (d : ℕ) (φ : Fin d → Fin d → ℝ)\n    (B : Fin d → Matrix (Fin d) (Fin d) ℂ) (n : ℕ) (k : Fin d) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  ∑ y, OrtheyAugusiakSteering.coeff d φ n y k • B y ^ n\n\n/-- Appendix E, Conjecture 1, for observables on ℂ^d. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d, Nat.Prime d → ∀ φ, OrtheyAugusiakSteering.Admissible d φ →\n    ∀ B, OrtheyAugusiakSteering.IsProjectiveFamily d B →\n      ∀ k n, 1 ≤ n → n ≤ d - 1 →\n        OrtheyAugusiakSteering.transformed d φ B n k =\n          (OrtheyAugusiakSteering.transformed d φ B 1 k) ^ n\n",
+    "state": "preparing",
+    "target_digest": "5645fbc10aab42b94047331c33644de4391ab56234adfddbc27cd9861676a50e"
+  },
+  "target_id": "proposition"
+}
